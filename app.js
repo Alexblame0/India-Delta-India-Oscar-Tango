@@ -9,6 +9,13 @@ const rules = [
 
 let current = -1;
 
+// Вход в админку клуба
+const ADMIN_PASSWORD = 'tennis2026';
+
+function isAdmin(password) {
+  return password === ADMIN_PASSWORD;
+}
+
 document.getElementById('next-rule').addEventListener('click', () => {
   let i = current;
   while (i === current) i = Math.floor(Math.random() * rules.length);
