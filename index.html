@@ -2,8 +2,9 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Клуб настольного тенниса</title>
-<link rel="stylesheet" href="Style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="page">
@@ -15,10 +16,26 @@
   <section>
     <h2>Когда играем</h2>
     <table>
-      <tr><th>День</th><th>Время</th><th>Где</th></tr>
-      <tr><td>Понедельник</td><td>большая перемена</td><td>холл 2 этажа</td></tr>
-      <tr><td>Среда</td><td>после 6 урока</td><td>спортзал</td></tr>
-      <tr><td>Пятница</td><td>большая перемена</td><td>холл 2 этажа</td></tr>
+      <thead>
+        <tr><th>День</th><th>Время</th><th>Где</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="День">Понедельник</td>
+          <td data-label="Время">большая перемена</td>
+          <td data-label="Где">холл 2 этажа</td>
+        </tr>
+        <tr>
+          <td data-label="День">Среда</td>
+          <td data-label="Время">после 6 урока</td>
+          <td data-label="Где">спортзал</td>
+        </tr>
+        <tr>
+          <td data-label="День">Пятница</td>
+          <td data-label="Время">большая перемена</td>
+          <td data-label="Где">холл 2 этажа</td>
+        </tr>
+      </tbody>
     </table>
   </section>
 
