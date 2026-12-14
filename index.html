@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Клуб настольного тенниса</title>
+<title>Клуб настольного тенниса — Главная</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,39 +13,15 @@
     <h1>Клуб настольного тенниса</h1>
   </header>
 
-  <section>
-    <h2>Когда играем</h2>
-    <table>
-      <thead>
-        <tr><th>День</th><th>Время</th><th>Где</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td data-label="День">Понедельник</td>
-          <td data-label="Время">большая перемена</td>
-          <td data-label="Где">холл 2 этажа</td>
-        </tr>
-        <tr>
-          <td data-label="День">Среда</td>
-          <td data-label="Время">после 6 урока</td>
-          <td data-label="Где">спортзал</td>
-        </tr>
-        <tr>
-          <td data-label="День">Пятница</td>
-          <td data-label="Время">большая перемена</td>
-          <td data-label="Где">холл 2 этажа</td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
+  <nav class="tabs" role="tablist">
+    <a class="tab is-active" href="index.html" role="tab" aria-selected="true">Главная</a>
+    <a class="tab" href="schedule.html" role="tab" aria-selected="false">Расписание</a>
+    <a class="tab" href="rules.html" role="tab" aria-selected="false">Правила</a>
+  </nav>
 
-  <section>
-    <h2>Правило дня</h2>
-    <p id="rule">Нажми кнопку — и узнаешь правило, которое все путают.</p>
-    <button id="next-rule">Другое правило</button>
-  </section>
-
-  <section>
+  <section class="tab-panel is-active" id="home" role="tabpanel">
+    <h2>Добро пожаловать</h2>
+    <p>Мы играем в настольный теннис на переменах и после уроков. Приходи — ракетки найдутся.</p>
     <h2>Теннисный уголок</h2>
     <p>Табло партии и очередь к столу — на ноутбуке у стола. Скоро здесь будет ссылка.</p>
   </section>

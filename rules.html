@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Клуб настольного тенниса — Правила</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header>
+    <img src="img/racket.svg" alt="" class="logo">
+    <h1>Клуб настольного тенниса</h1>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <a class="tab" href="index.html" role="tab" aria-selected="false">Главная</a>
+    <a class="tab" href="schedule.html" role="tab" aria-selected="false">Расписание</a>
+    <a class="tab is-active" href="rules.html" role="tab" aria-selected="true">Правила</a>
+  </nav>
+
+  <section class="tab-panel is-active" id="rules" role="tabpanel">
+    <h2>Правило дня</h2>
+    <p id="rule">Нажми кнопку — и узнаешь правило, которое все путают.</p>
+    <button id="next-rule">Другое правило</button>
+  </section>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

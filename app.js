@@ -9,9 +9,12 @@ const rules = [
 
 let current = -1;
 
-document.getElementById('next-rule').addEventListener('click', () => {
-  let i = current;
-  while (i === current) i = Math.floor(Math.random() * rules.length);
-  current = i;
-  document.getElementById('rule').textContent = rules[i];
-});
+const nextBtn = document.getElementById('next-rule');
+if (nextBtn) {
+  nextBtn.addEventListener('click', () => {
+    let i = current;
+    while (i === current) i = Math.floor(Math.random() * rules.length);
+    current = i;
+    document.getElementById('rule').textContent = rules[i];
+  });
+}

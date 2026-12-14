@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Клуб настольного тенниса — Расписание</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header>
+    <img src="img/racket.svg" alt="" class="logo">
+    <h1>Клуб настольного тенниса</h1>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <a class="tab" href="index.html" role="tab" aria-selected="false">Главная</a>
+    <a class="tab is-active" href="schedule.html" role="tab" aria-selected="true">Расписание</a>
+    <a class="tab" href="rules.html" role="tab" aria-selected="false">Правила</a>
+  </nav>
+
+  <section class="tab-panel is-active" id="schedule" role="tabpanel">
+    <h2>Когда играем</h2>
+    <table>
+      <thead>
+        <tr><th>День</th><th>Время</th><th>Где</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="День">Понедельник</td>
+          <td data-label="Время">большая перемена</td>
+          <td data-label="Где">холл 2 этажа</td>
+        </tr>
+        <tr>
+          <td data-label="День">Среда</td>
+          <td data-label="Время">после 6 урока</td>
+          <td data-label="Где">спортзал</td>
+        </tr>
+        <tr>
+          <td data-label="День">Пятница</td>
+          <td data-label="Время">большая перемена</td>
+          <td data-label="Где">холл 2 этажа</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
