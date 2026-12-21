@@ -43,7 +43,7 @@ function renderHeader() {
     a.textContent = page.title;
     a.className = 'tab';
     if (page.file === current) {
-      a.classList.add('active');
+      a.classList.add('is-active');
       a.setAttribute('aria-selected', 'true');
     } else {
       a.setAttribute('aria-selected', 'false');

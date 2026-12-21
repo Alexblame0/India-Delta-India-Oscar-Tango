@@ -65,7 +65,34 @@ button {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
+.button-link {
+  display: inline-block;
+  font: inherit;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 2px solid #833AE0;
+  background: #833AE0;
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
 
+.button-link:hover {
+  background: #6f2ec4;
+  border-color: #6f2ec4;
+}
+
+@media (max-width: 700px) {
+  .button-link {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    padding: 14px 16px;
+    font-size: 1rem;
+  }
+}
 /* ===== Телефоны / iPhone ===== */
 @media (max-width: 700px) {
   body { background: #fff; }
