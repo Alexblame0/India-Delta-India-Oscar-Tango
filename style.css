@@ -1,9 +1,36 @@
+/* ===== Тёмная тема (по умолчанию) ===== */
+:root {
+  --bg: #14121a;
+  --surface: #1e1b26;
+  --text: #f2eef8;
+  --muted: #a79fb8;
+  --border: #332d40;
+  --accent: #9b5cff;
+  --accent-hover: #b07cff;
+  --accent-text: #fff;
+  --page-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* ===== Новогодняя тема (Китайский новый год) ===== */
+body.newyear {
+  --bg: #2a0808;
+  --surface: #3a0d0d;
+  --text: #ffe9c7;
+  --muted: #e0b48a;
+  --border: #6b1f1f;
+  --accent: #e02b2b;
+  --accent-hover: #ff4040;
+  --accent-text: #ffd76a;
+  --page-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+}
+
 body {
   margin: 0;
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-  color: #111;
-  background: #F5F0FC;
+  color: var(--text);
+  background: var(--bg);
   -webkit-text-size-adjust: 100%;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 .page {
@@ -11,22 +38,83 @@ body {
   width: 100%;
   box-sizing: border-box;
   margin: 32px auto;
-  background: #fff;
+  background: var(--surface);
   border-radius: 16px;
   padding: 32px 40px;
+  box-shadow: var(--page-shadow);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s ease;
 }
 
-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+/* Декоративные иероглифы в новогодней теме */
+body.newyear .page::before,
+body.newyear .page::after {
+  content: "福";
+  position: absolute;
+  font-size: 9rem;
+  color: rgba(255, 215, 106, 0.07);
+  pointer-events: none;
+  user-select: none;
+  font-family: serif;
+}
+body.newyear .page::before { top: -20px; right: 10px; }
+body.newyear .page::after  { bottom: -30px; left: 10px; content: "春"; }
+
+/* Бумажные фонарики в новогодней теме */
+body.newyear::before,
+body.newyear::after {
+  content: "";
+  position: fixed;
+  width: 36px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #ffd76a, #e02b2b 70%);
+  box-shadow: 0 0 16px rgba(255, 120, 60, 0.6);
+  pointer-events: none;
+  z-index: 1;
+  animation: lantern-sway 3s ease-in-out infinite alternate;
+}
+body.newyear::before { top: 12px; left: 16px; }
+body.newyear::after  { top: 28px; right: 20px; animation-delay: 1.2s; }
+
+@keyframes lantern-sway {
+  from { transform: translateY(0) rotate(-4deg); }
+  to   { transform: translateY(6px) rotate(4deg); }
+}
+
+header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
 .logo { width: 56px; height: 56px; }
 h1 { font-size: 2.2rem; margin: 0; }
 h2 { font-size: 1.3rem; margin: 28px 0 12px; }
+
+/* Кнопка переключения темы */
+.theme-toggle {
+  margin-left: auto;
+  font: inherit;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--accent);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.theme-toggle:hover {
+  background: var(--accent);
+  color: var(--accent-text);
+}
 
 /* Вкладки */
 .tabs {
   display: flex;
   gap: 8px;
-  border-bottom: 2px solid #E5E1EC;
+  border-bottom: 2px solid var(--border);
   margin-bottom: 8px;
+  flex-wrap: wrap;
 }
 
 .tab {
@@ -35,23 +123,24 @@ h2 { font-size: 1.3rem; margin: 28px 0 12px; }
   border: none;
   border-radius: 10px 10px 0 0;
   background: transparent;
-  color: #6B6B76;
+  color: var(--muted);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .tab.is-active {
-  background: #833AE0;
-  color: #fff;
+  background: var(--accent);
+  color: var(--accent-text);
 }
 
 .tab-panel { display: none; }
 .tab-panel.is-active { display: block; }
 
 table { width: 100%; border-collapse: collapse; }
-th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #E5E1EC; }
-th { color: #6B6B76; font-weight: 600; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; }
 
 #rule { font-size: 1.15rem; min-height: 1.5em; }
 
@@ -59,44 +148,70 @@ button {
   font: inherit;
   padding: 10px 16px;
   border-radius: 8px;
-  border: 2px solid #833AE0;
-  background: #833AE0;
-  color: #fff;
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  position: relative;
+  overflow: hidden;
 }
+
+/* Снег на кнопках в новогодней теме */
+body.newyear button::after,
+body.newyear .button-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, #fff, transparent),
+    radial-gradient(2px 2px at 30% 70%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 55% 30%, #fff, transparent),
+    radial-gradient(2px 2px at 75% 60%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 90% 25%, #fff, transparent);
+  opacity: 0.55;
+  animation: snow-fall 2.5s linear infinite;
+}
+
+@keyframes snow-fall {
+  from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
+  to   { background-position: 0 22px, 0 18px, 0 26px, 0 20px, 0 24px; }
+}
+
 .button-link {
   display: inline-block;
   font: inherit;
   padding: 10px 16px;
   border-radius: 8px;
-  border: 2px solid #833AE0;
-  background: #833AE0;
-  color: #fff;
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
   text-decoration: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  position: relative;
+  overflow: hidden;
 }
 
 .button-link:hover {
-  background: #6f2ec4;
-  border-color: #6f2ec4;
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
-@media (max-width: 700px) {
-  .button-link {
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-    text-align: center;
-    padding: 14px 16px;
-    font-size: 1rem;
-  }
+/* Компактная, но заметная кнопка записи */
+.cta-row { margin: 16px 0 24px; }
+.button-link.cta {
+  font-weight: 700;
+  padding: 12px 22px;
+  box-shadow: 0 0 0 3px rgba(155, 92, 255, 0.25);
 }
+body.newyear .button-link.cta {
+  box-shadow: 0 0 0 3px rgba(255, 215, 106, 0.3);
+}
+
 /* ===== Телефоны / iPhone ===== */
 @media (max-width: 700px) {
-  body { background: #fff; }
-
   .page {
     margin: 0;
     padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
@@ -108,6 +223,8 @@ button {
   h1 { font-size: 1.55rem; }
   h2 { font-size: 1.15rem; margin: 22px 0 10px; }
 
+  .theme-toggle { margin-left: 0; order: 3; width: 100%; }
+
   .tabs { gap: 4px; }
   .tab { flex: 1; padding: 10px 8px; font-size: 0.95rem; }
 
@@ -116,7 +233,7 @@ button {
   thead { display: none; }
 
   tr {
-    border: 1px solid #E5E1EC;
+    border: 1px solid var(--border);
     border-radius: 10px;
     margin-bottom: 10px;
     padding: 8px 12px;
@@ -133,10 +250,12 @@ button {
 
   td::before {
     content: attr(data-label);
-    color: #6B6B76;
+    color: var(--muted);
     font-weight: 600;
     flex-shrink: 0;
   }
 
   #next-rule { width: 100%; padding: 14px 16px; font-size: 1rem; }
+  .button-link { display: block; width: 100%; box-sizing: border-box; text-align: center; }
+  .button-link.cta { padding: 14px 16px; font-size: 1rem; }
 }
